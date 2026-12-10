@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Heart, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { toast } from "sonner";
+import WishlistButton from "@/components/WishlistButton";
 
 export interface Car {
   id: string;
@@ -25,20 +26,7 @@ interface CarCardProps {
 }
 
 export default function CarCard({ car }: CarCardProps) {
-  const [isSaved, setIsSaved] = useState(false);
   const imageUrl = car.images?.[0]?.asset?.url ?? "/images/cars/default-car.jpg";
-
-  const toggleWishlist = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsSaved(!isSaved);
-
-    if (!isSaved) {
-      toast.success(`${car.title} saved to your favorites!`);
-    } else {
-      toast.info(`Removed ${car.title} from favorites.`);
-    }
-  };
 
   return (
     <motion.div
@@ -84,17 +72,15 @@ export default function CarCard({ car }: CarCardProps) {
         )}
 
         {/* Wishlist Heart Button */}
-        <button
-          onClick={toggleWishlist}
-          aria-label="Save to Wishlist"
-          className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/20 hover:bg-black/40 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all active:scale-90"
-        >
-          <Heart
-            className={`w-4 h-4 transition-colors ${
-              isSaved ? "fill-red-500 text-red-500" : "text-white"
-            }`}
-          />
-        </button>
+        <WishlistButton
+          carId={car.id}
+          variant="overlay"
+          onToggle={(isSaved) =>
+            isSaved
+              ? toast.success(`${car.title} saved to your favorites!`)
+              : toast.info(`Removed ${car.title} from favorites.`)
+          }
+        />
       </div>
 
       {/* Card Details Body */}
@@ -102,7 +88,7 @@ export default function CarCard({ car }: CarCardProps) {
         <div>
           {/* Title */}
           <Link href={`/cars/${car.slug}`}>
-            <h3 className="text-base sm:text-xl font-bold text-[#0F172A] group-hover:text-red-600 transition-colors line-clamp-1">
+            <h3 className="text-base sm:text-xl font-bold text-[#0F172A] group-hover:text-maroon transition-colors line-clamp-1">
               {car.title}
             </h3>
           </Link>
@@ -121,13 +107,13 @@ export default function CarCard({ car }: CarCardProps) {
 
         {/* Price & Action Button Footer Row */}
         <div className="flex items-center justify-between pt-4 mt-3 border-t border-slate-100">
-          <span className="text-lg sm:text-xl font-extrabold text-red-600">
+          <span className="text-lg sm:text-xl font-extrabold text-maroon">
             €{car.price.toLocaleString("en-IE")}
           </span>
 
           <Link
             href={`/cars/${car.slug}`}
-            className="w-9 h-9 rounded-full border border-red-200 bg-red-200 hover:bg-red-600 hover:border-red-600 text-red-600 hover:text-white flex items-center justify-center transition-all shadow-sm"
+            className="w-9 h-9 rounded-full border border-red-200 bg-red-200 hover:bg-maroon hover:border-maroon text-maroon hover:text-white flex items-center justify-center transition-all shadow-sm"
           >
             <ArrowUpRight className="w-5 h-5" />
           </Link>

@@ -13,6 +13,7 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
+import WishlistButton from "@/components/WishlistButton";
 
 export interface BrowserCar {
   _id: string;
@@ -53,9 +54,9 @@ const emptyFilters: Filters = {
 };
 
 const selectClass =
-  "mt-2 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-800 outline-none transition focus:border-red-500 focus:ring-4 focus:ring-red-100";
+  "mt-2 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base text-slate-800 outline-none transition focus:border-maroon focus:ring-4 focus:ring-red-100";
 const inputClass =
-  "w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:ring-4 focus:ring-red-100";
+  "w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-maroon focus:ring-4 focus:ring-red-100";
 
 function getSlug(car: BrowserCar) {
   return typeof car.slug === "string" ? car.slug : car.slug?.current;
@@ -96,7 +97,7 @@ function FilterFields({
 
   return (
     <div className="space-y-5">
-      <label className="block text-sm font-semibold text-slate-700">
+      <label className="block text-base font-semibold text-slate-700">
         Make
         <select
           className={selectClass}
@@ -112,7 +113,7 @@ function FilterFields({
         </select>
       </label>
 
-      <label className="block text-sm font-semibold text-slate-700">
+      <label className="block text-base font-semibold text-slate-700">
         Body type
         <select
           className={selectClass}
@@ -128,7 +129,7 @@ function FilterFields({
         </select>
       </label>
 
-      <label className="block text-sm font-semibold text-slate-700">
+      <label className="block text-base font-semibold text-slate-700">
         Fuel
         <select
           className={selectClass}
@@ -144,7 +145,7 @@ function FilterFields({
         </select>
       </label>
 
-      <label className="block text-sm font-semibold text-slate-700">
+      <label className="block text-base font-semibold text-slate-700">
         Transmission
         <select
           className={selectClass}
@@ -161,7 +162,7 @@ function FilterFields({
       </label>
 
       <fieldset>
-        <legend className="text-sm font-semibold text-slate-700">Price (€)</legend>
+        <legend className="text-base font-semibold text-slate-700">Price (€)</legend>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <label className="sr-only" htmlFor="min-price">
             Minimum price
@@ -191,7 +192,7 @@ function FilterFields({
       </fieldset>
 
       <fieldset>
-        <legend className="text-sm font-semibold text-slate-700">Year</legend>
+        <legend className="text-base font-semibold text-slate-700">Year</legend>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <label className="sr-only" htmlFor="min-year">
             Earliest year
@@ -234,7 +235,7 @@ function CarListingCard({ car }: { car: BrowserCar }) {
   ].filter(Boolean);
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <article className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
       <Link
         href={slug ? `/cars/${slug}` : "/browser-cars"}
         className="block"
@@ -255,11 +256,11 @@ function CarListingCard({ car }: { car: BrowserCar }) {
             </div>
           )}
           {car.availability === "sold" ? (
-            <span className="absolute left-4 top-4 rounded-full bg-slate-900/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+            <span className="absolute left-4 top-4 rounded-full bg-slate-900/90 px-3 py-1 text-sm font-bold uppercase tracking-wider text-white">
               Sold
             </span>
           ) : (
-            <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-sm">
+            <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-sm font-semibold text-emerald-700 shadow-sm">
               <CheckCircle2 aria-hidden="true" className="h-3.5 w-3.5" />
               Available
             </span>
@@ -267,13 +268,13 @@ function CarListingCard({ car }: { car: BrowserCar }) {
         </div>
 
         <div className="p-5">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-red-600">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-maroon">
             {[car.make, car.model].filter(Boolean).join(" ")}
           </p>
-          <h3 className="mt-2 min-h-12 text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-red-600">
+          <h3 className="mt-2 min-h-12 text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-maroon">
             {car.title}
           </h3>
-          <div className="mt-4 flex flex-wrap gap-x-3 gap-y-2 text-xs font-medium text-slate-500">
+          <div className="mt-4 flex flex-wrap gap-x-3 gap-y-2 text-sm font-medium text-slate-500">
             {specs.map((spec) => (
               <span key={spec} className="whitespace-nowrap">
                 {spec}
@@ -286,7 +287,7 @@ function CarListingCard({ car }: { car: BrowserCar }) {
                 ? `€${car.price.toLocaleString("en-IE")}`
                 : "Price on request"}
             </span>
-            <span className="inline-flex items-center gap-1 text-sm font-bold text-red-600">
+            <span className="inline-flex items-center gap-1 text-base font-bold text-maroon">
               View car
               <ArrowRight
                 aria-hidden="true"
@@ -296,6 +297,7 @@ function CarListingCard({ car }: { car: BrowserCar }) {
           </div>
         </div>
       </Link>
+      <WishlistButton carId={car._id} variant="overlay" />
     </article>
   );
 }
@@ -371,13 +373,12 @@ export default function BrowserCars({ cars }: { cars: BrowserCar[] }) {
 
         <div className="mx-auto container px-5 pb-16 pt-32 sm:px-8 sm:pb-20 sm:pt-36 lg:px-10 lg:pb-24 lg:pt-44">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-slate-200 backdrop-blur">
-              <span className="h-2 w-2 rounded-full bg-red-500" />
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-bold uppercase tracking-[0.18em] text-slate-200 backdrop-blur">
               Galvia Motors · Galway, Ireland
             </p>
             <h1 className="mt-6 max-w-2xl text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-7xl">
               Find a car that feels{" "}
-              <span className="text-red-500">right.</span>
+              <span className="text-maroon">right.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">
               Explore quality checked cars, compare the details, and find your
@@ -401,7 +402,7 @@ export default function BrowserCars({ cars }: { cars: BrowserCar[] }) {
               />
               <span className="sr-only">Search by make or model</span>
               <input
-                className="w-full border-0 bg-transparent py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:ring-0 sm:text-base"
+                className="w-full border-0 bg-transparent py-2 text-base text-slate-900 outline-none placeholder:text-slate-400 focus:ring-0 sm:text-base"
                 placeholder="Try Toyota, SUV, hybrid..."
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
@@ -419,24 +420,24 @@ export default function BrowserCars({ cars }: { cars: BrowserCar[] }) {
             </label>
             <button
               type="submit"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-red-600 px-6 text-sm font-bold text-white transition hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-300"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-maroon px-6 text-base font-bold text-white transition hover:bg-maroon focus:outline-none focus:ring-4 focus:ring-red-300"
             >
               Search cars
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </button>
           </form>
 
-          <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm text-slate-300">
+          <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-lg text-slate-300">
             <span className="inline-flex items-center gap-2">
-              <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-red-400" />
+              <CheckCircle2 aria-hidden="true" className="h-5 w-5 text-red-400" />
               Carefully checked
             </span>
             <span className="inline-flex items-center gap-2">
-              <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-red-400" />
+              <CheckCircle2 aria-hidden="true" className="h-5 w-5 text-red-400" />
               Transparent pricing
             </span>
             <span className="inline-flex items-center gap-2">
-              <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-red-400" />
+              <CheckCircle2 aria-hidden="true" className="h-5 w-5 text-red-400" />
               Friendly local team
             </span>
           </div>
@@ -450,14 +451,14 @@ export default function BrowserCars({ cars }: { cars: BrowserCar[] }) {
         <div className="mx-auto container px-5 sm:px-8 lg:px-10">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-red-600">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-maroon">
                 The collection
               </p>
               <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
                 Browse our cars
               </h2>
             </div>
-            <p className="text-sm text-slate-500">
+            <p className="text-base text-slate-500">
               Find the right match from our latest stock.
             </p>
           </div>
@@ -468,12 +469,12 @@ export default function BrowserCars({ cars }: { cars: BrowserCar[] }) {
               onClick={() => setFiltersOpen((open) => !open)}
               aria-expanded={filtersOpen}
               aria-controls="car-filters"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 shadow-sm"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-base font-semibold text-slate-800 shadow-sm"
             >
               <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
               Filters
               {activeFilters > 0 && (
-                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-xs text-white">
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-maroon px-1 text-sm text-white">
                   {activeFilters}
                 </span>
               )}
@@ -482,7 +483,7 @@ export default function BrowserCars({ cars }: { cars: BrowserCar[] }) {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="text-sm font-semibold text-red-600"
+                className="text-base font-semibold text-maroon"
               >
                 Clear filters
               </button>
@@ -498,14 +499,14 @@ export default function BrowserCars({ cars }: { cars: BrowserCar[] }) {
                 <h3 className="flex items-center gap-2 font-bold text-slate-900">
                   <SlidersHorizontal
                     aria-hidden="true"
-                    className="h-4 w-4 text-red-600"
+                    className="h-4 w-4 text-maroon"
                   />
                   Refine results
                 </h3>
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="text-xs font-semibold text-slate-500 transition hover:text-red-600"
+                  className="text-sm font-semibold text-slate-500 transition hover:text-maroon"
                 >
                   Reset
                 </button>
@@ -519,20 +520,20 @@ export default function BrowserCars({ cars }: { cars: BrowserCar[] }) {
 
             <div className="min-w-0">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm text-slate-600" aria-live="polite">
+                <p className="text-base text-slate-600" aria-live="polite">
                   <span className="font-bold text-slate-950">
                     {filteredCars.length}
                   </span>{" "}
                   {filteredCars.length === 1 ? "car" : "cars"} found
                 </p>
-                <label className="flex items-center gap-2 text-sm font-medium text-slate-600">
+                <label className="flex items-center gap-2 text-base font-medium text-slate-600">
                   <ArrowDownUp
                     aria-hidden="true"
                     className="h-4 w-4 text-slate-400"
                   />
                   <span className="sr-only">Sort cars</span>
                   <select
-                    className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-red-500"
+                    className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-slate-700 outline-none focus:border-maroon"
                     value={sortBy}
                     onChange={(event) => setSortBy(event.target.value)}
                   >
@@ -552,20 +553,20 @@ export default function BrowserCars({ cars }: { cars: BrowserCar[] }) {
                 </div>
               ) : (
                 <div className="flex min-h-80 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-maroon">
                     <Fuel aria-hidden="true" className="h-6 w-6" />
                   </div>
                   <h3 className="mt-5 text-xl font-bold text-slate-900">
                     No matching cars
                   </h3>
-                  <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500">
+                  <p className="mt-2 max-w-sm text-base leading-6 text-slate-500">
                     Try changing your search or clearing some filters to see
                     more of our collection.
                   </p>
                   <button
                     type="button"
                     onClick={clearFilters}
-                    className="mt-5 inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-red-700"
+                    className="mt-5 inline-flex items-center gap-2 rounded-xl bg-maroon px-5 py-3 text-base font-bold text-white transition hover:bg-maroon"
                   >
                     Clear search and filters
                     <X aria-hidden="true" className="h-4 w-4" />

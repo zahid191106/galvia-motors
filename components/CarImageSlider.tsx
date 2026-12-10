@@ -81,7 +81,7 @@ return (
         <button
           type="button"
           onClick={() => setIsModalOpen(true)}
-          className="absolute top-4 left-4 z-20 bg-black/60 hover:bg-red-600 backdrop-blur-sm p-2.5 md:p-3 cursor-pointer rounded-xl text-white shadow-lg transition-all duration-300 md:opacity-0 md:translate-y-2 md:group-hover:opacity-100 md:group-hover:translate-y-0"
+          className="absolute top-4 left-4 z-20 bg-black/60 hover:bg-maroon backdrop-blur-sm p-2.5 md:p-3 cursor-pointer rounded-xl text-white shadow-lg transition-all duration-300 md:opacity-0 md:translate-y-2 md:group-hover:opacity-100 md:group-hover:translate-y-0"
           aria-label="View full image"
         >
           <Maximize2 className="w-4 h-4 md:w-5 md:h-5" />
@@ -121,7 +121,7 @@ return (
               key={idx}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`relative h-20 w-28 md:h-24 md:w-32 flex-shrink-0 rounded-xl overflow-hidden border-2 transition-all shadow-sm bg-white ${idx === activeIndex ? 'border-red-600' : 'border-transparent hover:border-red-600'}`}
+              className={`relative h-20 w-28 md:h-24 md:w-32 flex-shrink-0 rounded-xl overflow-hidden border-2 transition-all shadow-sm bg-white ${idx === activeIndex ? 'border-maroon' : 'border-transparent hover:border-maroon'}`}
               aria-label={`Show image ${idx + 1}`}
             >
               {thumbUrl ? (
@@ -151,7 +151,7 @@ return (
         <button
           type="button"
           onClick={() => setIsModalOpen(false)}
-          className="absolute top-6 right-6 z-50 bg-white/10 hover:bg-red-600 text-white p-3 rounded-full transition-colors backdrop-blur-md"
+          className="absolute top-6 right-6 z-50 bg-white/10 hover:bg-maroon text-white p-3 rounded-full transition-colors backdrop-blur-md"
           aria-label="Close image"
         >
           <X className="w-6 h-6" />

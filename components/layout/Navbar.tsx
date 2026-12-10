@@ -16,7 +16,13 @@ const navLinks = [
   // { name: "Contact", href: "/contact" },
 ];
 
-export default function Navbar({ solid = false }: { solid?: boolean }) {
+export default function Navbar({
+  solid = false,
+  sticky = false,
+}: {
+  solid?: boolean;
+  sticky?: boolean;
+}) {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -39,7 +45,9 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
     <nav
       className={`w-full z-50 transition-all duration-300 ease-in-out ${
         solid
-          ? "relative bg-[#0A1A24] text-white shadow-xl"
+          ? sticky && isScrolled
+            ? "fixed top-0 bg-[#0A1A24] text-white shadow-xl backdrop-blur-md"
+            : "relative bg-[#0A1A24] text-white shadow-xl"
           : isScrolled
           ? "fixed top-0 bg-[#0A1A24] text-white shadow-xl backdrop-blur-md"
           : "absolute lg:top-10 bg-transparent text-white"
@@ -49,17 +57,17 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
         
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-3 group">
-          {/* <div className="w-10 h-10 text-red-600 flex items-center justify-center">
-            <img src="/logo-car.png" alt="Galvia Motors Logo" />
-          </div> */}
-          <div className="flex flex-col">
+          <div className="w-35 h-10 text-maroon flex items-center justify-center">
+            <img src="/images/gm-logo1.png" alt="Galvia Motors Logo" />
+          </div>
+          {/* <div className="flex flex-col">
             <span className="text-xl font-black tracking-wider leading-none text-white font-sans">
-             <span className="text-red-600"> GALVIA </span> MOTORS
+             <span className="text-maroon"> GALVIA </span> MOTORS
             </span>
             <span className="text-xs text-center tracking-widest text-slate-300 uppercase mt-0.5 font-medium">
               Quality Used Cars
             </span>
-          </div>
+          </div> */}
         </Link>
 
         {/* Desktop Navigation Links */}
@@ -71,12 +79,12 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
                 key={link.name}
                 href={link.href}
                 className={`relative py-1 text-lg font-medium transition-colors ${
-                  isActive ? "text-red-600" : "text-slate-100 hover:text-red-600"
+                  isActive ? "text-red-600 font-bold" : "text-slate-100 hover:text-maroon"
                 }`}
               >
                 {link.name}
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-red-600 rounded-full" />
+                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-maroon rounded-full" />
                 )}
               </Link>
             );
@@ -87,15 +95,15 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
         <div className="hidden lg:flex items-center space-x-6">
           <Link
             href="/saved"
-            className="flex items-center space-x-2 text-slate-100 hover:text-red-600 text-lg font-medium transition-colors"
+            className="flex items-center space-x-2 text-slate-100 hover:text-maroon text-lg font-medium transition-colors"
           >
-            <Heart className="w-5 h-5 text-red-600 font-bold" />
+            <Heart className="w-5 h-5 text-maroon font-bold" />
             <span>Saved</span>
           </Link>
 
           <Link
-            href="/sell"
-            className="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-xl font-medium text-lg transition-all shadow-md shadow-red-500/20 active:scale-[0.98]"
+            href="/contact"
+            className="bg-maroon hover:bg-maroon text-white px-5 py-2 rounded-xl font-medium text-lg transition-all shadow-md shadow-maroon/20 active:scale-[0.98]"
           >
             Contact
           </Link>
@@ -103,7 +111,7 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
 
         {/* Mobile Controls */}
         <div className="flex lg:hidden items-center space-x-4">
-          <Link href="/saved" className="p-2 text-slate-100 hover:text-red-600">
+          <Link href="/saved" className="p-2 text-slate-100 hover:text-maroon">
             <Heart className="w-5 h-5 text-red-600" />
           </Link>
           <button

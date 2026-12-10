@@ -92,12 +92,12 @@ export default function CategorySection() {
         <div className="flex items-center justify-between mb-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
             Browse by 
-            <span className="text-red-600"> Category</span>
+            <span className="text-maroon"> Category</span>
           </h2>
 
           <Link
             href="/cars"
-            className="group flex items-center space-x-1.5 text-base font-semibold text-red-600 hover:text-red-700 transition-colors"
+            className="group flex items-center space-x-1.5 text-base font-semibold text-maroon hover:text-maroon transition-colors"
           >
             <span>View all categories</span>
             <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
@@ -116,7 +116,7 @@ export default function CategorySection() {
             <motion.div key={cat.id} variants={cardVariants} animate="active">
               <Link
                 href={cat.href}
-                className="group flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-slate-100/90 shadow-sm hover:shadow-md hover:border-red-600 transition-all duration-300 transform hover:-translate-y-1 h-full text-center"
+                className="group flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-slate-100/90 shadow-sm hover:shadow-md hover:border-maroon transition-all duration-300 transform hover:-translate-y-1 h-full text-center"
               >
                 {/* SVG Vector Icon Container */}
                 <div className="mb-3 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
@@ -124,7 +124,7 @@ export default function CategorySection() {
                 </div>
 
                 {/* Category Name */}
-                <span className="text-base font-bold text-slate-800 group-hover:text-red-600 transition-colors">
+                <span className="text-base font-bold text-slate-800 group-hover:text-maroon transition-colors">
                   {cat.name}
                 </span>
 

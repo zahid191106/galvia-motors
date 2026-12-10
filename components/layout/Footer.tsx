@@ -119,7 +119,7 @@ export default function Footer() {
                 </span>
               </div> */}
               <Image 
-                src="/images/logo.png"
+                src="/images/gm-logo2.webp"
                 alt="Galvia Motors Logo"
                 width={400}
                 height={150}
@@ -158,7 +158,7 @@ export default function Footer() {
                   <span key={idx}>
                     <Link
                       href={link.href}
-                      className="text-sm sm:text-base text-white hover:text-red-600 transition-colors"
+                      className="text-sm sm:text-base text-white hover:text-maroon transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -178,7 +178,7 @@ export default function Footer() {
                 <li key={idx}>
                   <Link
                     href={link.href}
-                    className="text-sm sm:text-base text-slate-400 hover:text-red-600 transition-colors"
+                    className="text-sm sm:text-base text-slate-400 hover:text-maroon transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -197,7 +197,7 @@ export default function Footer() {
                 <li key={idx}>
                   <Link
                     href={`/cars${link.query}`}
-                    className="text-sm sm:text-base text-slate-400 hover:text-red-600 transition-colors"
+                    className="text-sm sm:text-base text-slate-400 hover:text-maroon transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -216,7 +216,7 @@ export default function Footer() {
                 <li key={idx}>
                   <Link
                     href={link.href}
-                    className="text-sm sm:text-base text-slate-400 hover:text-red-600 transition-colors"
+                    className="text-sm sm:text-base text-slate-400 hover:text-maroon transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -239,9 +239,9 @@ export default function Footer() {
                 <PhoneCall className="w-4 h-4" />
                 <span>+353 123 456 78</span>
               </Link>
-              <Link href="mailto:info@galvia-motors.ie" className="flex items-center space-x-2 text-white font-medium text-sm sm:text-base transition-all active:scale-[0.98]">
+              <Link href="mailto:info@galviamotors.ie" className="flex items-center space-x-2 text-white font-medium text-sm sm:text-base transition-all active:scale-[0.98]">
                 <Mail className="w-4 h-4" />
-                <span>info@galvia-motors.ie</span>
+                <span>info@galviamotors.ie</span>
               </Link>
               <span className="flex items-center space-x-2 text-white font-medium text-sm sm:text-base transition-all active:scale-[0.98]">
                 <MapPin className="w-4 h-4" />
@@ -256,7 +256,7 @@ export default function Footer() {
           <p>© {currentYear} Galvia Motors. All rights reserved.</p>
           <p className="flex items-center space-x-1">
             <span>Designed with</span>
-            <Heart className="w-5 h-5 fill-red-500 text-red-500" />
+            <Heart className="w-5 h-5 fill-maroon text-maroon" />
             <Link target="_blank" href="https://www.muhammad-zahid.cv">MZ Development</Link>
           </p>
         </div>

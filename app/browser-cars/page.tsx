@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { getAllCars } from "@/lib/sanity.cars";
+import { getAllCarsOrEmpty } from "@/lib/sanity.cars";
 import BrowserCars, { type BrowserCar } from "./BrowserCars";
 
 export const metadata: Metadata = {
@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   description:
     "Browse quality checked used cars at Galvia Motors in Galway. Filter by make, body type, fuel, transmission, year, and budget.",
   alternates: {
-    canonical: "https://www.galvia-motors.ie/browser-cars",
+    canonical: "https://www.galviamotors.ie/browser-cars",
   },
 };
 
 async function BrowserCarsContent() {
-  const cars: BrowserCar[] = await getAllCars();
+  const cars: BrowserCar[] = await getAllCarsOrEmpty();
 
   return <BrowserCars cars={cars} />;
 }

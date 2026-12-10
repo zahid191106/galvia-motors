@@ -16,7 +16,7 @@ export default function MoveTopButton() {
 
   return (
     <div 
-        className="fixed top-0 left-0 h-1.5 bg-red-600 z-50 transition-all duration-75"
+        className="fixed top-0 left-0 h-1.5 bg-maroon z-50 transition-all duration-75"
         style={{ width: `${scrollProgress}%` }}
       />
   )

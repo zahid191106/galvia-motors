@@ -118,7 +118,7 @@ export default function StatsSection() {
                 >
                   {/* Icon Circle */}
                   <div className="w-16 h-16 rounded-full bg-red-100 border border-red-200 flex items-center justify-center shrink-0 text-amber-500 group-hover:scale-110 transition-transform duration-300">
-                    <Icon className="w-8 h-8 stroke-2 text-red-600" />
+                    <Icon className="w-8 h-8 stroke-2 text-maroon" />
                   </div>
 
                   {/* Stat Text */}

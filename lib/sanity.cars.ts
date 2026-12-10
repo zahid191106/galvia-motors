@@ -1,6 +1,6 @@
-import { cacheLife } from 'next/cache';
-import { client } from './sanity.client';
-import { ALL_CARS_QUERY } from './sanity.queries';
+import { cacheLife } from "next/cache";
+import { client } from "./sanity.client";
+import { ALL_CARS_QUERY } from "./sanity.queries";
 
 export interface SanityCarImage {
   asset?: {
@@ -54,7 +54,7 @@ export function getCarFilterOptions(cars: SanityCar[]): CarFilterOptions {
           .map((value) => value.trim()),
       ),
     ].sort((first, second) =>
-      first.localeCompare(second, 'en-IE', { sensitivity: 'base' }),
+      first.localeCompare(second, "en-IE", { sensitivity: "base" }),
     );
 
   return {
@@ -65,8 +65,17 @@ export function getCarFilterOptions(cars: SanityCar[]): CarFilterOptions {
 }
 
 export async function getAllCars(): Promise<SanityCar[]> {
-  'use cache';
-  cacheLife('hours');
+  "use cache";
+  cacheLife("hours");
 
   return client.fetch<SanityCar[]>(ALL_CARS_QUERY);
+}
+
+export async function getAllCarsOrEmpty(): Promise<SanityCar[]> {
+  try {
+    return await getAllCars();
+  } catch {
+    console.warn("Sanity is unreachable; rendering without vehicle inventory.");
+    return [];
+  }
 }

@@ -66,7 +66,7 @@ export default function ContactSection() {
           <div className="flex-1 flex flex-col justify-between">
             <div>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight mb-4">
-                Visit <span className="text-red-600">Our Showroom</span> or Reach Out
+                Visit <span className="text-maroon">Our Showroom</span> or Reach Out
               </h2>
               <p className="text-sm sm:text-base text-slate-500 mb-8 max-w-xl leading-relaxed">
                 Come and explore our premium fleet of hand-picked vehicles in person. Our modern showroom is open 7 days a week, featuring a dedicated team of automotive specialists ready to assist you with vehicle viewings, trade-in valuations, and tailored finance applications.
@@ -76,7 +76,7 @@ export default function ContactSection() {
               <div className="space-y-5">
                 {/* Location */}
                 <motion.div variants={itemVariants} className="flex items-start space-x-3.5 group">
-                  <div className="w-10 h-10  sm:w-14 sm:h-14 rounded-full bg-white border border-red-300 shadow-sm flex items-center justify-center shrink-0 text-red-600 group-hover:bg-red-600 group-hover:text-white transition-colors duration-300">
+                  <div className="w-10 h-10  sm:w-14 sm:h-14 rounded-full bg-white border border-red-300 shadow-sm flex items-center justify-center shrink-0 text-maroon group-hover:bg-maroon group-hover:text-white transition-colors duration-300">
                     <MapPin className="w-5 h-5 sm:w-8 sm:h-8 stroke-2" />
                   </div>
                   <div>
@@ -87,12 +87,12 @@ export default function ContactSection() {
 
                 {/* Phone */}
                 <motion.div variants={itemVariants} className="flex items-start space-x-3.5 group">
-                  <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white border border-red-200 shadow-sm flex items-center justify-center shrink-0 text-red-600 group-hover:bg-red-600 group-hover:text-white transition-colors duration-300">
+                  <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white border border-red-200 shadow-sm flex items-center justify-center shrink-0 text-maroon group-hover:bg-maroon group-hover:text-white transition-colors duration-300">
                     <Phone className="w-5 h-5 sm:w-8 sm:h-8 stroke-2" />
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-[#0F172A]">Phone</h3>
-                    <a href="tel:+353833526830" className="text-base text-slate-500 hover:text-red-600 transition-colors mt-0.5 block">
+                    <a href="tel:+353833526830" className="text-base text-slate-500 hover:text-maroon transition-colors mt-0.5 block">
                       +353 833526830
                     </a>
                   </div>
@@ -100,20 +100,20 @@ export default function ContactSection() {
 
                 {/* Email */}
                 <motion.div variants={itemVariants} className="flex items-start space-x-3.5 group">
-                  <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white border border-red-200 shadow-sm flex items-center justify-center shrink-0 text-red-600 group-hover:bg-red-600 group-hover:text-white transition-colors duration-300">
+                  <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white border border-red-200 shadow-sm flex items-center justify-center shrink-0 text-maroon group-hover:bg-maroon group-hover:text-white transition-colors duration-300">
                     <Mail className="w-5 h-5 sm:w-8 sm:h-8 stroke-2" />
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-[#0F172A]">Email</h3>
-                    <a href="mailto:info@galvia-motors.ie" className="text-base text-slate-500 hover:text-red-600 transition-colors mt-0.5 block">
-                      info@galvia-motors.ie
+                    <a href="mailto:info@galviamotors.ie" className="text-base text-slate-500 hover:text-maroon transition-colors mt-0.5 block">
+                      info@galviamotors.ie
                     </a>
                   </div>
                 </motion.div>
 
                 {/* Opening Hours */}
                 <motion.div variants={itemVariants} className="flex items-start space-x-3.5 group">
-                  <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white border border-red-200 shadow-sm flex items-center justify-center shrink-0 text-red-600 group-hover:bg-red-600 group-hover:text-white transition-colors duration-300">
+                  <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white border border-red-200 shadow-sm flex items-center justify-center shrink-0 text-maroon group-hover:bg-maroon group-hover:text-white transition-colors duration-300">
                     <Clock className="w-5 h-5 sm:w-8 sm:h-8 stroke-2" />
                   </div>
                   <div>

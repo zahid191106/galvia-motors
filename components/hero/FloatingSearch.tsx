@@ -202,7 +202,7 @@ export default function FloatingSearch({
           <div className="lg:col-span-1 flex justify-end">
             <button
               type="submit"
-              className="w-full lg:w-14 h-12 lg:h-14 rounded-xl lg:rounded-2xl bg-red-600 hover:bg-red-700 text-white flex items-center justify-center transition-all shadow-lg shadow-red-500/25 active:scale-95"
+              className="w-full lg:w-14 h-12 lg:h-14 rounded-xl lg:rounded-2xl bg-maroon hover:bg-maroon text-white flex items-center justify-center transition-all shadow-lg shadow-maroon/25 active:scale-95"
               aria-label="Search Vehicles"
             >
               <Search className="w-6 h-6 stroke-[2.5]" />
@@ -218,7 +218,7 @@ export default function FloatingSearch({
           <button
             type="button"
             onClick={() => router.push("/cars")}
-            className="flex items-center space-x-2 text-sm sm:text-base font-semibold text-slate-700 hover:text-red-600 transition-colors"
+            className="flex items-center space-x-2 text-sm sm:text-base font-semibold text-slate-700 hover:text-maroon transition-colors"
           >
             <SlidersHorizontal className="w-4 h-4 text-slate-500" />
             <span>Advanced Search</span>
@@ -235,7 +235,7 @@ export default function FloatingSearch({
                   onClick={() => setActiveCategory(pill.id)}
                   className={`px-3.5 py-1.5 rounded-full text-sm sm:text-base font-semibold transition-all ${
                     isActive
-                      ? "bg-red-200 text-red-600"
+                      ? "bg-red-200 text-maroon"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >

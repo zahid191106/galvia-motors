@@ -25,7 +25,7 @@ export const blogPosts: BlogPost[] = [
     category: "Guides",
     date: "Jan 10, 2024",
     readTime: "6 min read",
-    image: "/images/pic2.png",
+    image: "/images/blogs/blog-1.webp",
     slug: "japanese-import-cars",
     excerpt:
       "Everything you need to know about buying Toyota used cars, navigating VRT, and why Japanese imports are the smartest choice for Galway drivers in 2024.",
@@ -64,7 +64,7 @@ export const blogPosts: BlogPost[] = [
     category: "Buying Advice",
     date: "Feb 02, 2024",
     readTime: "5 min read",
-    image: "/images/blogs/blog-3.webp",
+    image: "/images/blogs/blog-2.webp",
     slug: "buying-used-car-galway",
     excerpt:
       "Buying a car in the West comes with unique considerations. From checking coastal salt-water chassis corrosion to verifying local service histories, here is what Galway buyers need to know before handing over cash.",

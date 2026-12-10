@@ -32,11 +32,11 @@ export default function TopBar() {
           </a>
           <span className="text-slate-700">|</span>
           <a
-            href="mailto:info@galvia-motors.ie"
+            href="mailto:info@galviamotors.ie"
             className="flex items-center space-x-1.5 hover:text-teal-400 transition-colors"
           >
             <Mail className="w-4 h-4 text-slate-400" />
-            <span>info@galvia-motors.ie</span>
+            <span>info@galviamotors.ie</span>
           </a>
 
           {/* Social Icons */}

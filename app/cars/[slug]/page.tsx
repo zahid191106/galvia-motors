@@ -25,15 +25,17 @@ import Footer from "@/components/layout/Footer";
 import CarImageSlider from "@/components/CarImageSlider";
 import ShareButton from "@/components/ShareButton";
 import WishlistButton from "@/components/WishlistButton";
-import { getAllCars, type SanityCar } from "@/lib/sanity.cars";
+import { getAllCarsOrEmpty, type SanityCar } from "@/lib/sanity.cars";
 
 type RelatedCar = SanityCar;
 
 const formatPrice = (price?: number) =>
-  typeof price === "number" ? `€${price.toLocaleString("en-IE")}` : "Price on request";
+  typeof price === "number"
+    ? `€${price.toLocaleString("en-IE")}`
+    : "Price on request";
 
 async function getCar(slug: string) {
-  const cars = await getAllCars();
+  const cars = await getAllCarsOrEmpty();
   return cars.find((car) => car.slug?.current === slug) ?? null;
 }
 
@@ -48,7 +50,8 @@ export async function generateMetadata({
   if (!car) {
     return {
       title: "Car not found",
-      description: "Browse the latest quality checked cars at Galvia Motors Galway.",
+      description:
+        "Browse the latest quality checked cars at Galvia Motors Galway.",
     };
   }
 
@@ -63,7 +66,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: {
-      canonical: `https://www.galvia-motors.ie/cars/${slug}`,
+      canonical: `https://www.galviamotors.ie/cars/${slug}`,
     },
     openGraph: {
       title,
@@ -82,7 +85,7 @@ export async function generateMetadata({
 }
 
 export async function generateStaticParams() {
-  const cars = await getAllCars();
+  const cars = await getAllCarsOrEmpty();
   const slugs = cars.flatMap((car) =>
     car.slug?.current ? [{ slug: car.slug.current }] : [],
   );
@@ -101,9 +104,9 @@ function DetailSpec({
 }) {
   return (
     <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
-      <Icon aria-hidden="true" className="h-5 w-5 text-red-600" />
-      <p className="mt-3 text-xs font-medium text-slate-500">{label}</p>
-      <p className="mt-1 wrap-break-word text-sm font-bold text-slate-900">
+      <Icon aria-hidden="true" className="h-5 w-5 text-maroon" />
+      <p className="mt-3 text-base font-medium text-slate-500">{label}</p>
+      <p className="mt-1 wrap-break-word text-base font-bold text-slate-900">
         {value || "Not specified"}
       </p>
     </div>
@@ -135,13 +138,13 @@ function RelatedCarCard({ car }: { car: RelatedCar }) {
         )}
       </div>
       <div className="p-4 sm:p-5">
-        <p className="text-xs font-bold uppercase tracking-wider text-red-600">
+        <p className="text-base font-bold uppercase tracking-wider text-maroon">
           {[car.make, car.model].filter(Boolean).join(" ")}
         </p>
-        <h3 className="mt-2 line-clamp-2 min-h-12 font-bold text-slate-900 group-hover:text-red-600">
+        <h3 className="mt-2 line-clamp-2 min-h-12 font-bold text-slate-900 group-hover:text-maroon">
           {car.title}
         </h3>
-        <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
+        <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-base text-slate-500">
           {car.year && <span>{car.year}</span>}
           {typeof car.mileage === "number" && (
             <span>{car.mileage.toLocaleString("en-IE")} km</span>
@@ -155,7 +158,7 @@ function RelatedCarCard({ car }: { car: RelatedCar }) {
           </span>
           <ArrowRight
             aria-hidden="true"
-            className="h-4 w-4 text-red-600 transition-transform group-hover:translate-x-1"
+            className="h-5 w-5 text-maroon transition-transform group-hover:translate-x-1"
           />
         </div>
       </div>
@@ -176,7 +179,7 @@ async function CarDetailContent({
   }
 
   const isSold = car.availability === "sold";
-  const allCars = await getAllCars();
+  const allCars = await getAllCarsOrEmpty();
   const relatedCars = allCars
     .filter(
       (candidate) =>
@@ -185,11 +188,12 @@ async function CarDetailContent({
     .map((candidate, index) => ({
       car: candidate,
       index,
-      relevance: candidate.make && candidate.make === car.make
-        ? 0
-        : candidate.bodyType && candidate.bodyType === car.bodyType
-          ? 1
-          : 2,
+      relevance:
+        candidate.make && candidate.make === car.make
+          ? 0
+          : candidate.bodyType && candidate.bodyType === car.bodyType
+            ? 1
+            : 2,
     }))
     .sort((first, second) => {
       if (first.relevance !== second.relevance) {
@@ -214,7 +218,7 @@ async function CarDetailContent({
   const carStructuredData = {
     "@context": "https://schema.org",
     "@type": "Car",
-    "@id": `https://www.galvia-motors.ie/cars/${slug}#car`,
+    "@id": `https://www.galviamotors.ie/cars/${slug}#car`,
     name: pageTitle,
     ...(car.images?.length
       ? { image: car.images.map((image) => image.asset?.url).filter(Boolean) }
@@ -249,13 +253,16 @@ async function CarDetailContent({
             seller: {
               "@type": "AutomotiveBusiness",
               name: "Galvia Motors",
-              url: "https://www.galvia-motors.ie",
+              url: "https://www.galviamotors.ie",
             },
           },
         }
       : {}),
   };
-  const structuredData = JSON.stringify(carStructuredData).replace(/</g, "\\u003c");
+  const structuredData = JSON.stringify(carStructuredData).replace(
+    /</g,
+    "\\u003c",
+  );
 
   return (
     <>
@@ -264,19 +271,20 @@ async function CarDetailContent({
         <div className="mx-auto container px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-36 lg:px-10">
           <Link
             href="/browser-cars"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 transition hover:text-white"
+            className="inline-flex items-center gap-2 text-base font-semibold text-slate-300 transition hover:text-white"
           >
-            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+            <ArrowLeft aria-hidden="true" className="h-5 w-5" />
             Back to cars
           </Link>
           <div className="mt-7 flex flex-col gap-6 sm:mt-9 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-red-600/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-red-300">
-                  {[car.make, car.year].filter(Boolean).join(" · ") || "Used car"}
+                <span className="rounded-full bg-maroon/15 px-3 py-1 text-base font-bold uppercase tracking-wider text-red-300">
+                  {[car.make, car.year].filter(Boolean).join(" · ") ||
+                    "Used car"}
                 </span>
                 <span
-                  className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                  className={`rounded-full px-3 py-1 text-base font-semibold ${
                     isSold
                       ? "bg-white/10 text-slate-300"
                       : "bg-emerald-500/15 text-emerald-300"
@@ -288,8 +296,8 @@ async function CarDetailContent({
               <h1 className="mt-4 max-w-4xl text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                 {car.title}
               </h1>
-              <p className="mt-3 flex items-center gap-2 text-sm text-slate-300">
-                <MapPin aria-hidden="true" className="h-4 w-4 text-red-400" />
+              <p className="mt-3 flex items-center gap-2 text-base text-slate-300">
+                <MapPin aria-hidden="true" className="h-5 w-5 text-red-400" />
                 Galvia Motors, Galway
               </p>
             </div>
@@ -298,7 +306,9 @@ async function CarDetailContent({
                 {formatPrice(car.price)}
               </p>
               <div className="flex items-center gap-1 rounded-full border border-white/15 bg-white/5 p-1">
-                <ShareButton title={`Take a look at this ${car.title} at Galvia Motors`} />
+                <ShareButton
+                  title={`Take a look at this ${car.title} at Galvia Motors`}
+                />
                 <WishlistButton carId={car._id} />
               </div>
             </div>
@@ -323,14 +333,14 @@ async function CarDetailContent({
 
               <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-maroon">
                     <CheckCircle2 aria-hidden="true" className="h-5 w-5" />
                   </div>
                   <div>
                     <h2 className="text-xl font-extrabold text-slate-950">
                       Vehicle overview
                     </h2>
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-1 text-base text-slate-500">
                       Key details to help you choose with confidence.
                     </p>
                   </div>
@@ -350,11 +360,7 @@ async function CarDetailContent({
                         : undefined
                     }
                   />
-                  <DetailSpec
-                    icon={Fuel}
-                    label="Fuel"
-                    value={car.fuelType}
-                  />
+                  <DetailSpec icon={Fuel} label="Fuel" value={car.fuelType} />
                   <DetailSpec
                     icon={Settings2}
                     label="Transmission"
@@ -375,11 +381,7 @@ async function CarDetailContent({
                     label="Exterior colour"
                     value={car.color}
                   />
-                  <DetailSpec
-                    icon={Wrench}
-                    label="Engine"
-                    value={car.engine}
-                  />
+                  <DetailSpec icon={Wrench} label="Engine" value={car.engine} />
                 </div>
               </section>
 
@@ -388,7 +390,7 @@ async function CarDetailContent({
                   <h2 className="text-xl font-extrabold text-slate-950">
                     About this car
                   </h2>
-                  <p className="mt-4 whitespace-pre-line text-sm leading-7 text-slate-600 sm:text-base">
+                  <p className="mt-4 whitespace-pre-line text-base leading-7 text-slate-600 sm:text-base">
                     {car.description}
                   </p>
                   {car.features && car.features.length > 0 && (
@@ -396,11 +398,11 @@ async function CarDetailContent({
                       {car.features.map((feature) => (
                         <li
                           key={feature}
-                          className="flex items-start gap-2 text-sm font-medium text-slate-700"
+                          className="flex items-start gap-2 text-base font-medium text-slate-700"
                         >
                           <CheckCircle2
                             aria-hidden="true"
-                            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+                            className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600"
                           />
                           {feature}
                         </li>
@@ -415,13 +417,13 @@ async function CarDetailContent({
               <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
                 <div className="flex items-start gap-3">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                    <ShieldCheck aria-hidden="true" className="h-5 w-5" />
+                    <ShieldCheck aria-hidden="true" className="h-6 w-6" />
                   </div>
                   <div>
-                    <h2 className="font-bold text-slate-950">
+                    <h2 className="font-bold text-slate-950 text-lg">
                       Interested in this car?
                     </h2>
-                    <p className="mt-1 text-sm leading-6 text-slate-500">
+                    <p className="mt-1 text-base leading-6 text-slate-500">
                       Contact our Galway team for availability and more
                       information.
                     </p>
@@ -430,50 +432,50 @@ async function CarDetailContent({
                 <div className="mt-5 grid gap-3">
                   <a
                     href="tel:+353833526830"
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-red-600 px-4 text-sm font-bold text-white transition hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-200"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-maroon px-4 text-base font-bold text-white transition hover:bg-maroon focus:outline-none focus:ring-4 focus:ring-red-200"
                   >
-                    <Phone aria-hidden="true" className="h-4 w-4" />
+                    <Phone aria-hidden="true" className="h-5 w-5" />
                     Call Galvia Motors
                   </a>
                   <a
-                    href={`mailto:info@galvia-motors.ie?subject=${enquirySubject}`}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-800 transition hover:border-slate-300 hover:bg-slate-50"
+                    href={`mailto:info@galviamotors.ie?subject=${enquirySubject}`}
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-base font-bold text-slate-800 transition hover:border-slate-300 hover:bg-slate-50"
                   >
-                    <Mail aria-hidden="true" className="h-4 w-4" />
+                    <Mail aria-hidden="true" className="h-5 w-5" />
                     Email an enquiry
                   </a>
                   <a
                     href={`https://wa.me/353833526830?text=${whatsappMessage}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 text-sm font-bold text-emerald-800 transition hover:bg-emerald-100"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 text-base font-bold text-emerald-800 transition hover:bg-emerald-100"
                   >
                     Message us on WhatsApp
                   </a>
                 </div>
-                <p className="mt-4 text-center text-xs text-slate-500">
+                <p className="mt-4 text-center text-base text-slate-500">
                   No pressure, just helpful advice.
                 </p>
               </section>
 
               <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-                <h2 className="font-bold text-slate-950">Visit the showroom</h2>
-                <p className="mt-2 text-sm leading-6 text-slate-500">
+                <h2 className="font-bold text-slate-950 text-lg">Visit the showroom</h2>
+                <p className="mt-2 text-base leading-6 text-slate-500">
                   See this car in person at Galvia Motors in Galway.
                 </p>
-                <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-slate-700">
+                <p className="mt-4 flex items-center gap-2 text-base font-semibold text-slate-700">
                   <MapPin
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-red-600"
+                    className="h-5 w-5 shrink-0 text-maroon"
                   />
                   Galway, Ireland
                 </p>
                 <Link
                   href="/contact"
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:text-red-700"
+                  className="mt-4 inline-flex items-center gap-2 text-base font-bold text-maroon hover:text-maroon"
                 >
                   Get in touch
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  <ArrowRight aria-hidden="true" className="h-5 w-5" />
                 </Link>
               </section>
             </aside>
@@ -482,7 +484,7 @@ async function CarDetailContent({
           <section className="mt-14 border-t border-slate-200 pt-10 sm:mt-16 sm:pt-12">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-red-600">
+                <p className="text-base font-bold uppercase tracking-[0.18em] text-maroon">
                   Keep exploring
                 </p>
                 <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
@@ -491,10 +493,10 @@ async function CarDetailContent({
               </div>
               <Link
                 href="/browser-cars"
-                className="inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:text-red-700"
+                className="inline-flex items-center gap-2 text-base font-bold text-maroon hover:text-maroon"
               >
                 Browse all cars
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                <ArrowRight aria-hidden="true" className="h-5 w-5" />
               </Link>
             </div>
             {relatedCars.length > 0 ? (
@@ -505,15 +507,15 @@ async function CarDetailContent({
               </div>
             ) : (
               <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
-                <p className="text-sm text-slate-600">
+                <p className="text-base text-slate-600">
                   There are no similar cars available right now.
                 </p>
                 <Link
                   href="/browser-cars"
-                  className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:text-red-700"
+                  className="mt-3 inline-flex items-center gap-2 text-base font-bold text-maroon hover:text-maroon"
                 >
                   Browse our full inventory
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  <ArrowRight aria-hidden="true" className="h-5 w-5" />
                 </Link>
               </div>
             )}

@@ -59,7 +59,7 @@ export default function ReviewForm() {
               value={form.name}
               onChange={(event) => handleChange('name', event.target.value)}
               required
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-slate-900 placeholder-slate-400 outline-none transition focus:border-red-600 focus:bg-white focus:ring-1 focus:ring-red-600"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-slate-900 placeholder-slate-400 outline-none transition focus:border-maroon focus:bg-white focus:ring-1 focus:ring-maroon"
               placeholder="Your name"
             />
           </label>
@@ -71,7 +71,7 @@ export default function ReviewForm() {
               value={form.email}
               onChange={(event) => handleChange('email', event.target.value)}
               required
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-slate-900 placeholder-slate-400 outline-none transition focus:border-red-600 focus:bg-white focus:ring-1 focus:ring-red-600"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-slate-900 placeholder-slate-400 outline-none transition focus:border-maroon focus:bg-white focus:ring-1 focus:ring-maroon"
               placeholder="you@example.com"
             />
           </label>
@@ -82,7 +82,7 @@ export default function ReviewForm() {
           <select
             value={form.stars}
             onChange={(event) => handleChange('stars', Number(event.target.value))}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-slate-900 outline-none transition focus:border-red-600 focus:bg-white focus:ring-1 focus:ring-red-600 appearance-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-slate-900 outline-none transition focus:border-maroon focus:bg-white focus:ring-1 focus:ring-maroon appearance-none"
             style={{ backgroundImage: `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 1rem center', backgroundSize: '1em' }}
           >
             {[5, 4, 3, 2, 1].map((value) => (
@@ -100,7 +100,7 @@ export default function ReviewForm() {
             onChange={(event) => handleChange('reviewText', event.target.value)}
             required
             rows={4}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 placeholder-slate-400 outline-none transition focus:border-red-600 focus:bg-white focus:ring-1 focus:ring-red-600"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 placeholder-slate-400 outline-none transition focus:border-maroon focus:bg-white focus:ring-1 focus:ring-maroon"
             placeholder="Tell us about your experience with our vehicles or service..."
           />
         </label>
@@ -109,7 +109,7 @@ export default function ReviewForm() {
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="w-full inline-flex items-center justify-center rounded-xl bg-red-600 px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.99]"
+            className="w-full inline-flex items-center justify-center rounded-xl bg-maroon px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-maroon disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.99]"
           >
             {status === 'loading' ? 'Submitting…' : 'Submit Review'}
           </button>

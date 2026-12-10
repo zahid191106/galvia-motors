@@ -81,14 +81,14 @@ export default function FilterSidebar({ dynamicMakes, dynamicModels }: FilterSid
             <label className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 ml-1">Vehicle Model</label>
             <div className="relative group">
               <select name="model" value={filters.model} onChange={handleChange} 
-               className="w-full appearance-none bg-gray-50 border-2 border-transparent focus:border-red-600 focus:bg-white rounded-2xl p-4 font-bold text-gray-800 transition-all outline-none cursor-pointer"
+               className="w-full appearance-none bg-gray-50 border-2 border-transparent focus:border-maroon focus:bg-white rounded-2xl p-4 font-bold text-gray-800 transition-all outline-none cursor-pointer"
               >
                 <option value="">All Models</option>
                 {dynamicModels.map(model => (
                   <option key={model} value={model}>{model}</option>
                 ))}
               </select>
-              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none w-4 h-4 group-focus-within:text-red-600 transition-colors" />
+              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none w-4 h-4 group-focus-within:text-maroon transition-colors" />
             </div>
           </div>
 
@@ -96,14 +96,14 @@ export default function FilterSidebar({ dynamicMakes, dynamicModels }: FilterSid
             <label className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 ml-1">Manufacturer</label>
             <div className="relative group">
               <select name="make" value={filters.make} onChange={handleChange} 
-                className="w-full appearance-none bg-gray-50 border-2 border-transparent focus:border-red-600 focus:bg-white rounded-2xl p-4 font-bold text-gray-800 transition-all outline-none cursor-pointer"
+                className="w-full appearance-none bg-gray-50 border-2 border-transparent focus:border-maroon focus:bg-white rounded-2xl p-4 font-bold text-gray-800 transition-all outline-none cursor-pointer"
               >
                 <option value="">All Brands</option>
                 {dynamicMakes.map(make => (
                   <option key={make} value={make}>{make}</option>
                 ))}
               </select>
-              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none w-4 h-4 group-focus-within:text-red-600 transition-colors" />
+              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none w-4 h-4 group-focus-within:text-maroon transition-colors" />
             </div>
           </div>
         </div>
@@ -118,7 +118,7 @@ export default function FilterSidebar({ dynamicMakes, dynamicModels }: FilterSid
                   name="gearbox"
                   value={filters.gearbox}
                   onChange={handleChange}
-                  className="w-full appearance-none bg-gray-50 border-2 border-transparent focus:border-red-600 focus:bg-white rounded-2xl p-4 font-bold text-xs text-gray-800 transition-all outline-none cursor-pointer"
+                  className="w-full appearance-none bg-gray-50 border-2 border-transparent focus:border-maroon focus:bg-white rounded-2xl p-4 font-bold text-xs text-gray-800 transition-all outline-none cursor-pointer"
                 >
                   <option value="">Any</option>
                   {gearboxes.map(gearbox => (
@@ -135,7 +135,7 @@ export default function FilterSidebar({ dynamicMakes, dynamicModels }: FilterSid
                   name="fuelType"
                   value={filters.fuelType}
                   onChange={handleChange}
-                  className="w-full appearance-none bg-gray-50 border-2 border-transparent focus:border-red-600 focus:bg-white rounded-2xl p-4 font-bold text-sm text-gray-800 transition-all outline-none cursor-pointer"
+                  className="w-full appearance-none bg-gray-50 border-2 border-transparent focus:border-maroon focus:bg-white rounded-2xl p-4 font-bold text-sm text-gray-800 transition-all outline-none cursor-pointer"
                 >
                   <option value="">Any</option>
                   {fuelTypes.map(type => (
@@ -156,7 +156,7 @@ export default function FilterSidebar({ dynamicMakes, dynamicModels }: FilterSid
                   name="minMileage"
                   value={filters.minMileage}
                   onChange={handleChange}
-                  className="w-full bg-gray-50 border-2 border-transparent focus:border-red-600 focus:bg-white rounded-2xl p-4 pl-8 font-bold text-gray-800 placeholder:text-gray-300 transition-all outline-none"
+                  className="w-full bg-gray-50 border-2 border-transparent focus:border-maroon focus:bg-white rounded-2xl p-4 pl-8 font-bold text-gray-800 placeholder:text-gray-300 transition-all outline-none"
                   placeholder="Min KM"
                 />
               </div>
@@ -166,7 +166,7 @@ export default function FilterSidebar({ dynamicMakes, dynamicModels }: FilterSid
                   name="maxMileage"
                   value={filters.maxMileage}
                   onChange={handleChange}
-                  className="w-full bg-gray-50 border-2 border-transparent focus:border-red-600 focus:bg-white rounded-2xl p-4 pl-8 font-bold text-gray-800 placeholder:text-gray-300 transition-all outline-none"
+                  className="w-full bg-gray-50 border-2 border-transparent focus:border-maroon focus:bg-white rounded-2xl p-4 pl-8 font-bold text-gray-800 placeholder:text-gray-300 transition-all outline-none"
                   placeholder="Max KM"
                 />
               </div>
@@ -186,7 +186,7 @@ export default function FilterSidebar({ dynamicMakes, dynamicModels }: FilterSid
                   name="minPrice"
                   value={filters.minPrice}
                   onChange={handleChange}
-                  className="w-full bg-gray-50 border-2 border-transparent focus:border-red-600 focus:bg-white rounded-2xl p-4 pl-8 font-bold text-gray-800 placeholder:text-gray-300 transition-all outline-none"
+                  className="w-full bg-gray-50 border-2 border-transparent focus:border-maroon focus:bg-white rounded-2xl p-4 pl-8 font-bold text-gray-800 placeholder:text-gray-300 transition-all outline-none"
                   placeholder="Min"
                 />
               </div>
@@ -197,7 +197,7 @@ export default function FilterSidebar({ dynamicMakes, dynamicModels }: FilterSid
                   name="maxPrice"
                   value={filters.maxPrice}
                   onChange={handleChange}
-                  className="w-full bg-gray-50 border-2 border-transparent focus:border-red-600 focus:bg-white rounded-2xl p-4 pl-8 font-bold text-gray-800 placeholder:text-gray-300 transition-all outline-none"
+                  className="w-full bg-gray-50 border-2 border-transparent focus:border-maroon focus:bg-white rounded-2xl p-4 pl-8 font-bold text-gray-800 placeholder:text-gray-300 transition-all outline-none"
                   placeholder="Max"
                 />
               </div>
@@ -212,7 +212,7 @@ export default function FilterSidebar({ dynamicMakes, dynamicModels }: FilterSid
                   name="minYear"
                   value={filters.minYear}
                   onChange={handleChange}
-                  className="w-full bg-gray-50 border-2 border-transparent focus:border-red-600 focus:bg-white rounded-2xl p-4 pl-8 font-bold text-gray-800 placeholder:text-gray-300 transition-all outline-none"
+                  className="w-full bg-gray-50 border-2 border-transparent focus:border-maroon focus:bg-white rounded-2xl p-4 pl-8 font-bold text-gray-800 placeholder:text-gray-300 transition-all outline-none"
                   placeholder="Min"
                 />
               </div>
@@ -222,7 +222,7 @@ export default function FilterSidebar({ dynamicMakes, dynamicModels }: FilterSid
                   name="maxYear"
                   value={filters.maxYear}
                   onChange={handleChange}
-                  className="w-full bg-gray-50 border-2 border-transparent focus:border-red-600 focus:bg-white rounded-2xl p-4 pl-8 font-bold text-gray-800 placeholder:text-gray-300 transition-all outline-none"
+                  className="w-full bg-gray-50 border-2 border-transparent focus:border-maroon focus:bg-white rounded-2xl p-4 pl-8 font-bold text-gray-800 placeholder:text-gray-300 transition-all outline-none"
                   placeholder="Max"
                 />
               </div>
@@ -235,7 +235,7 @@ export default function FilterSidebar({ dynamicMakes, dynamicModels }: FilterSid
         <div className="pt-6 flex sm:flex-row flex-col items-center gap-4">
           <button 
             type="submit" 
-            className="group w-full bg-gray-900 hover:bg-red-600 text-white py-5 rounded-2xl cursor-pointer font-black uppercase tracking-widest text-sm transition-all shadow-xl shadow-gray-200 hover:shadow-red-200 active:scale-[0.98] flex items-center justify-center gap-2"
+            className="group w-full bg-gray-900 hover:bg-maroon text-white py-5 rounded-2xl cursor-pointer font-black uppercase tracking-widest text-sm transition-all shadow-xl shadow-gray-200 hover:shadow-red-200 active:scale-[0.98] flex items-center justify-center gap-2"
           >
             <Search className="w-4 h-4 transition-transform group-hover:scale-110" />
             Apply Filters
@@ -243,7 +243,7 @@ export default function FilterSidebar({ dynamicMakes, dynamicModels }: FilterSid
           <button 
             type="button"
             onClick={clearFilters}
-            className="w-full sm:w-auto text-sm font-black uppercase tracking-[0.2em] py-4 px-5 rounded-2xl cursor-pointer border border-gray-400 hover:border-red-600 text-gray-400 hover:text-red-600 transition-colors flex items-center justify-center gap-1 group"
+            className="w-full sm:w-auto text-sm font-black uppercase tracking-[0.2em] py-4 px-5 rounded-2xl cursor-pointer border border-gray-400 hover:border-maroon text-gray-400 hover:text-maroon transition-colors flex items-center justify-center gap-1 group"
           >
             <X size={14} className="transition-transform group-hover:rotate-90" />
             Reset

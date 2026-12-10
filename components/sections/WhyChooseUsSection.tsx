@@ -97,7 +97,7 @@ export default function WhyChooseUsSection() {
             <div className="flex-1 flex flex-col justify-between">
               <div>
                 <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight mb-8">
-                  Why <span className="text-red-600">Choose</span> Us?
+                  Why <span className="text-maroon">Choose</span> Us?
                 </h2>
 
                 {/* 2-row x 3-column Features Grid */}
@@ -111,13 +111,13 @@ export default function WhyChooseUsSection() {
                         className="flex items-start space-x-3.5 group"
                       >
                         {/* Circular Teal Icon Badge */}
-                        <div className="w-14 h-14 rounded-full bg-white border border-red-100 shadow-sm flex items-center justify-center shrink-0 text-red-600 group-hover:bg-red-600 group-hover:text-white transition-colors duration-300">
+                        <div className="w-14 h-14 rounded-full bg-white border border-red-100 shadow-sm flex items-center justify-center shrink-0 text-maroon group-hover:bg-maroon group-hover:text-white transition-colors duration-300">
                           <IconComponent className="w-8 h-8 stroke-[2.2]" />
                         </div>
 
                         {/* Text */}
                         <div>
-                          <h3 className="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-red-600 transition-colors">
+                          <h3 className="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-maroon transition-colors">
                             {item.title}
                           </h3>
                           <p className="text-sm sm:text-base font-normal text-slate-500 mt-1 leading-relaxed">
@@ -154,7 +154,7 @@ export default function WhyChooseUsSection() {
                   onClick={() => setIsVideoOpen(true)}
                   className="absolute bottom-4 left-4 z-10 flex items-center space-x-3 bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/10 text-white rounded-2xl px-4 py-3 shadow-lg transition-all"
                 >
-                  <div className="w-9 h-9 rounded-full bg-red-600 text-white flex items-center justify-center shrink-0 shadow-md">
+                  <div className="w-9 h-9 rounded-full bg-maroon text-white flex items-center justify-center shrink-0 shadow-md">
                     <Play className="w-4 h-4 fill-white ml-0.5" />
                   </div>
                   <div className="text-left">

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description:
     "Get to know Galvia Motors, a Galway car dealership helping drivers across Ireland find quality used cars with clear information and friendly local support.",
   alternates: {
-    canonical: "https://www.galvia-motors.ie/about",
+    canonical: "https://www.galviamotors.ie/about",
   },
   openGraph: {
     title: "About Us | Galvia Motors",
@@ -105,12 +105,12 @@ export default function AboutPage() {
           <div className="container mx-auto px-4 pb-12 pt-28 sm:px-6 sm:pt-32 lg:px-8">
             <div className="max-w-3xl">
               <p className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-red-400">
-                <span className="h-px w-8 bg-red-500" />
+                <span className="h-px w-8 bg-maroon" />
                 About Galvia Motors
               </p>
               <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
                 A better way to find
-                <span className="block text-red-500">your next car.</span>
+                <span className="block text-maroon">your next car.</span>
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
                 We are a Galway car dealership helping drivers across Ireland
@@ -120,7 +120,7 @@ export default function AboutPage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/browser-cars"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-3.5 font-bold text-white shadow-lg shadow-red-950/30 transition hover:bg-red-700"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-maroon px-6 py-3.5 font-bold text-white shadow-lg shadow-red-950/30 transition hover:bg-maroon"
                 >
                   Browse our cars
                   <ArrowRight aria-hidden="true" className="h-5 w-5" />
@@ -160,12 +160,12 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-red-600">
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-maroon">
                 Our story
               </p>
               <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#0F172A] sm:text-4xl">
                 Local knowledge.
-                <span className="block text-red-600">A straightforward experience.</span>
+                <span className="block text-maroon">A straightforward experience.</span>
               </h2>
               <p className="mt-5 leading-relaxed text-slate-600">
                 At Galvia Motors, we believe choosing a car should feel
@@ -192,7 +192,7 @@ export default function AboutPage() {
                     key={item}
                     className="flex items-center gap-2.5 font-semibold text-slate-700"
                   >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-600">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-50 text-maroon">
                       <Check aria-hidden="true" className="h-4 w-4" />
                     </span>
                     {item}
@@ -201,7 +201,7 @@ export default function AboutPage() {
               </ul>
               <Link
                 href="/browser-cars"
-                className="mt-8 inline-flex items-center gap-2 font-bold text-red-600 transition hover:text-red-700"
+                className="mt-8 inline-flex items-center gap-2 font-bold text-maroon transition hover:text-maroon"
               >
                 Explore our available cars
                 <ArrowRight aria-hidden="true" className="h-5 w-5" />
@@ -213,7 +213,7 @@ export default function AboutPage() {
         <section className="bg-[#F8FAFC] py-16 sm:py-20">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mx-auto mb-10 max-w-2xl text-center">
-              <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-red-600">
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-maroon">
                 What matters to us
               </p>
               <h2 className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
@@ -231,7 +231,7 @@ export default function AboutPage() {
                   key={title}
                   className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                 >
-                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-red-100 bg-red-50 text-red-600 transition group-hover:bg-red-600 group-hover:text-white">
+                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-red-100 bg-red-50 text-maroon transition group-hover:bg-maroon group-hover:text-white">
                     <Icon aria-hidden="true" className="h-7 w-7" />
                   </div>
                   <h3 className="text-lg font-bold text-[#0F172A]">{title}</h3>
@@ -248,7 +248,7 @@ export default function AboutPage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-red-600">
+                <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-maroon">
                   The way we work
                 </p>
                 <h2 className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
@@ -267,7 +267,7 @@ export default function AboutPage() {
                   key={step.number}
                   className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8"
                 >
-                  <p className="text-sm font-extrabold tracking-widest text-red-600">
+                  <p className="text-sm font-extrabold tracking-widest text-maroon">
                     {step.number}
                   </p>
                   <h3 className="mt-4 text-xl font-bold text-[#0F172A]">
@@ -317,7 +317,7 @@ export default function AboutPage() {
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <Link
                 href="/browser-cars"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-3.5 font-bold text-white transition hover:bg-red-700"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-maroon px-6 py-3.5 font-bold text-white transition hover:bg-maroon"
               >
                 Browse cars
                 <ArrowRight aria-hidden="true" className="h-5 w-5" />

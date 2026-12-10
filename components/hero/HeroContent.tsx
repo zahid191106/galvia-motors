@@ -65,7 +65,7 @@ export default function HeroContent({
         transition={{ duration: 0.5 }}
         className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20 text-base font-medium text-slate-200"
       >
-        <ShieldCheck className="w-6 h-6 text-red-600" />
+        <ShieldCheck className="w-6 h-6" />
         <span>Trusted across Ireland for 10+ Years</span>
       </motion.div>
 
@@ -78,7 +78,7 @@ export default function HeroContent({
       >
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-tight">
           <span className="block text-white">{titleLine1}</span>
-          <span className="block text-red-600">{titleLine2}</span>
+          <span className="block text-maroon">{titleLine2}</span>
         </h1>
       </motion.div>
 
@@ -101,7 +101,7 @@ export default function HeroContent({
       >
         <Link
           href="/cars"
-          className="bg-red-600 hover:bg-red-700 text-white px-7 py-3.5 rounded-xl font-semibold text-lg transition-all shadow-lg shadow-red-500/30 active:scale-[0.98]"
+          className="bg-maroon hover:bg-maroon text-white px-7 py-3.5 rounded-xl font-semibold text-lg transition-all shadow-lg shadow-maroon/30 active:scale-[0.98]"
         >
           Explore Cars
         </Link>
@@ -109,7 +109,7 @@ export default function HeroContent({
           type="button"
           className="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 backdrop-blur-md px-6 py-3.5 rounded-xl font-medium text-lg transition-all active:scale-[0.98]"
         >
-          <PlayCircle className="w-6 h-6 text-red-600" />
+          <PlayCircle className="w-6 h-6" />
           <span>How It Works</span>
         </button>
       </motion.div>
@@ -131,7 +131,7 @@ export default function HeroContent({
               whileHover={{ scale: 1.02 }}
               className="w-full sm:w-auto min-w-60 flex items-center gap-3 px-6 py-4 rounded-xl bg-white/85 backdrop-blur-md border border-white/60 shadow-lg shadow-black/5"
             >
-              <div className="flex items-center justify-center text-red-600 shrink-0">
+              <div className="flex items-center justify-center text-maroon shrink-0">
                 <IconComponent className="w-10 h-10 stroke-[1.75]" />
               </div>
               <div className="flex flex-col text-left">

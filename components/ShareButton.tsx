@@ -94,7 +94,7 @@ export default function ShareButton({ url, title }: { url?: string; title: strin
                   />
                   <button 
                     onClick={copyToClipboard}
-                    className="bg-white border shadow-sm p-2 rounded-xl text-red-600 hover:bg-red-50 transition-colors"
+                    className="bg-white border shadow-sm p-2 rounded-xl text-maroon hover:bg-red-50 transition-colors"
                   >
                     {copied ? <Check size={18} /> : <Copy size={18} />}
                   </button>

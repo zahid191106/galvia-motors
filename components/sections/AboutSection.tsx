@@ -174,7 +174,7 @@ export default function StatisticsSection() {
             <motion.div variants={itemVariants} className="lg:col-span-6 flex flex-col justify-center py-2">
               {/* Gold Eyebrow */}
               <span className="text-2xl sm:text-4xl font-extrabold tracking-wider uppercase mb-2">
-                ABOUT <span className="text-red-600"> US</span>
+                ABOUT <span className="text-maroon"> US</span>
               </span>
 
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
@@ -194,7 +194,7 @@ export default function StatisticsSection() {
                   "After-sales support you can rely on",
                 ].map((text, idx) => (
                   <li key={idx} className="flex items-center space-x-2.5 text-sm sm:text-base font-semibold text-slate-700">
-                    <div className="w-5 h-5 rounded-full  text-red-600 flex items-center justify-center shrink-0">
+                    <div className="w-5 h-5 rounded-full  text-maroon flex items-center justify-center shrink-0">
                       <Check className="w-5 h-5 stroke-3" />
                     </div>
                     <span>{text}</span>
@@ -206,7 +206,7 @@ export default function StatisticsSection() {
               <div className="mt-6">
                 <Link
                   href="/about"
-                  className="inline-block px-6 py-3 bg-red-600 hover:bg-red-700 text-white text-lg font-bold rounded-xl transition-colors shadow-sm"
+                  className="inline-block px-6 py-3 bg-maroon hover:bg-maroon text-white text-lg font-bold rounded-xl transition-colors shadow-sm"
                 >
                   Learn More About Us
                 </Link>
@@ -231,7 +231,7 @@ export default function StatisticsSection() {
                     variants={itemVariants}
                     className="flex flex-col items-center text-center px-4 md:px-6"
                   >
-                    <div className="mb-4 text-red-600">
+                    <div className="mb-4 text-maroon">
                       <IconComponent className="w-12 h-12 stroke-[1.5]" />
                     </div>
                     <h3 className="text-base sm:text-xl font-bold tracking-wider text-gray-900 mb-2 uppercase">

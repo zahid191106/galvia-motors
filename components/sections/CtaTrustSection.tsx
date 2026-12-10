@@ -91,13 +91,13 @@ export default function CtaTrustSection() {
                   className="flex items-center space-x-3.5 lg:justify-center lg:px-4 group"
                 >
                   {/* Circular Icon Badge */}
-                  <div className="w-14 h-14 rounded-full bg-white border border-emerald-100 shadow-sm flex items-center justify-center shrink-0 text-red-600 group-hover:bg-red-600 group-hover:text-white transition-colors duration-300">
+                  <div className="w-14 h-14 rounded-full bg-white border border-emerald-100 shadow-sm flex items-center justify-center shrink-0 text-maroon group-hover:bg-maroon group-hover:text-white transition-colors duration-300">
                     <IconComponent className="w-8 h-8 stroke-[2.2]" />
                   </div>
 
                   {/* Text Content */}
                   <div>
-                    <h3 className="text-sm sm:text-lg font-bold text-[#0F172A] group-hover:text-red-600 transition-colors leading-tight">
+                    <h3 className="text-sm sm:text-lg font-bold text-[#0F172A] group-hover:text-maroon transition-colors leading-tight">
                       {item.title}
                     </h3>
                     <p className="text-sm font-normal text-slate-500 mt-0.5 leading-relaxed">

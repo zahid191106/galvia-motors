@@ -1,26 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import MoveTopButton from "../components/MoveTopButton";
 import ScrollProgress from "../components/ScrollProgress";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.galvia-motors.ie"),
+  metadataBase: new URL("https://www.galviamotors.ie"),
   title: {
     default: "Galvia Motors | Premium Car Dealership",
     template: "%s | Galvia Motors Ireland",
   },
-  description: "Galvia Motors is a premium Irish used car dealership based in Galway, serving Galway and Ireland with trusted NCT-ready vehicles, finance, and service history.",
+  description:
+    "Galvia Motors is a premium Irish used car dealership based in Galway, serving Galway and Ireland with trusted NCT-ready vehicles, finance, and service history.",
   keywords: [
     "Galvia Motors",
     "used cars Ireland",
@@ -30,7 +20,9 @@ export const metadata: Metadata = {
     "NCT ready cars",
     "SIMI dealer",
   ],
-  authors: [{ name: "Galvia Motors Ireland", url: "https://www.galvia-motors.ie" }],
+  authors: [
+    { name: "Galvia Motors Ireland", url: "https://www.galviamotors.ie" },
+  ],
   alternates: {
     canonical: "/",
     languages: {
@@ -55,8 +47,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Galvia Motors Ireland",
-    description: "A trusted Galway car dealership offering verified used cars with full NCT history and Irish compliance.",
-    url: "https://www.galvia-motors.ie",
+    description:
+      "A trusted Galway car dealership offering verified used cars with full NCT history and Irish compliance.",
+    url: "https://www.galviamotors.ie",
     siteName: "Galvia Motors",
     locale: "en_IE",
     type: "website",
@@ -72,7 +65,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Galvia Motors Ireland",
-    description: "Find verified used cars from Galway, Ireland with transparent pricing, finance and full service history.",
+    description:
+      "Find verified used cars from Galway, Ireland with transparent pricing, finance and full service history.",
     images: ["/logo-car.png"],
   },
 };
@@ -87,10 +81,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-gray-50/50">
         {children}
         <ScrollProgress />

@@ -92,7 +92,7 @@ export default function FaqSection() {
         {/* Header Block */}
         <div className="text-start mb-10">
           <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-            Frequently <span className="text-red-600">Asked Questions</span>
+            Frequently <span className="text-maroon">Asked Questions</span>
           </h2>
           {/* <p className="text-xs sm:text-sm text-slate-500 mt-2">
             Everything you need to know about buying, financing, and trading in with us.
@@ -133,15 +133,15 @@ export default function FaqSection() {
                     onClick={() => toggleFaq(faq.id)}
                     className="w-full p-4 sm:p-5 text-left flex items-center justify-between space-x-4 focus:outline-none group"
                   >
-                    <span className="text-base font-bold text-[#0F172A] group-hover:text-red-600 transition-colors">
+                    <span className="text-base font-bold text-[#0F172A] group-hover:text-maroon transition-colors">
                       {faq.question}
                     </span>
 
                     <div
                       className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
                         isOpen
-                          ? "bg-red-600 text-white rotate-180"
-                          : "bg-slate-100 text-slate-500 group-hover:bg-teal-50 group-hover:text-red-600"
+                          ? "bg-maroon text-white rotate-180"
+                          : "bg-slate-100 text-slate-500 group-hover:bg-teal-50 group-hover:text-maroon"
                       }`}
                     >
                       <ChevronDown className="w-5 h-5 stroke-[2.5]" />

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Get in touch with Galvia Motors in Galway. Call, email, or visit our Castlegar showroom to ask about our cars and arrange a viewing.",
   alternates: {
-    canonical: "https://www.galvia-motors.ie/contact",
+    canonical: "https://www.galviamotors.ie/contact",
   },
   openGraph: {
     title: "Contact Us | Galvia Motors",
@@ -39,8 +39,8 @@ const contactOptions = [
   {
     icon: Mail,
     title: "Email us",
-    detail: "info@galvia-motors.ie",
-    href: "mailto:info@galvia-motors.ie",
+    detail: "info@galviamotors.ie",
+    href: "mailto:info@galviamotors.ie",
     action: "Send an email",
   },
   {
@@ -72,12 +72,12 @@ export default function ContactPage() {
           <div className="container mx-auto px-4 pb-12 pt-28 sm:px-6 sm:pt-32 lg:px-8">
             <div className="max-w-3xl">
               <p className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-red-400">
-                <span className="h-px w-8 bg-red-500" />
+                <span className="h-px w-8 bg-maroon" />
                 We&apos;re here to help
               </p>
               <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
                 Let&apos;s find your
-                <span className="block text-red-500">next car together.</span>
+                <span className="block text-maroon">next car together.</span>
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
                 Have a question, want to arrange a viewing, or planning a visit?
@@ -85,7 +85,7 @@ export default function ContactPage() {
               </p>
               <Link
                 href="#contact-details"
-                className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-3.5 font-bold text-white shadow-lg shadow-red-950/30 transition hover:bg-red-700"
+                className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-maroon px-6 py-3.5 font-bold text-white shadow-lg shadow-red-950/30 transition hover:bg-maroon"
               >
                 Get in touch
                 <ArrowRight aria-hidden="true" className="h-5 w-5" />
@@ -108,7 +108,7 @@ export default function ContactPage() {
                 className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-lg shadow-slate-900/5 transition hover:-translate-y-1 hover:border-red-200 hover:shadow-xl sm:p-6"
               >
                 <div className="flex items-start gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-red-100 bg-red-50 text-red-600 transition group-hover:bg-red-600 group-hover:text-white">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-red-100 bg-red-50 text-maroon transition group-hover:bg-maroon group-hover:text-white">
                     <Icon aria-hidden="true" className="h-6 w-6" />
                   </span>
                   <span className="min-w-0">
@@ -118,7 +118,7 @@ export default function ContactPage() {
                     <span className="mt-1 block break-words text-sm text-slate-600">
                       {detail}
                     </span>
-                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-red-600">
+                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-maroon">
                       {action}
                       <ArrowRight
                         aria-hidden="true"

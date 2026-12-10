@@ -16,42 +16,42 @@ export default function TestimonialsSection() {
   const testimonials: Testimonial[] = [
     {
       id: 0,
-      name: "Jack Winger",
-      role: "FOUNDER & CEO",
+      name: "Find your next car",
+      role: "A HAND-PICKED RANGE",
       avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400",
-      quote: "We believe in four pillars of influence that drive our growth. This is ingrained in everything we do. We use technology to transform complex software constraints into reliable, high-performance web products.",
+      quote: "Explore a considered selection of quality used cars at Galvia Motors in Galway, with a range of makes and models to suit different needs and budgets.",
       rating: 5
     },
     {
       id: 1,
-      name: "Sarah Jenkins",
-      role: "PRODUCT DIRECTOR",
+      name: "Clear vehicle details",
+      role: "COMPARE WITH CONFIDENCE",
       avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=400",
-      quote: "The full-stack architecture delivered for our platform exceeded all benchmarks. Database queries were streamlined, leading to an immediate 45% reduction in latency across all user flows.",
+      quote: "Review key information including price, mileage, fuel type and transmission to help you compare cars and decide which ones match your requirements.",
       rating: 5
     },
     {
       id: 2,
-      name: "Michael Chen",
-      role: "HEAD OF ENGINEERING",
+      name: "Support from a local team",
+      role: "BASED IN GALWAY",
       avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400",
-      quote: "Exceptional speed and technical clarity. From API contracts down to custom UI components, every milestone was executed with surgical precision and zero post-launch downtime.",
+      quote: "Visit Galvia Motors in Galway or contact the team with questions about a vehicle, its features or arranging a viewing.",
       rating: 5
     },
     {
       id: 3,
-      name: "David Ross",
-      role: "OPERATIONS MANAGER",
+      name: "Explore your options",
+      role: "VIEWINGS & TRADE-INS",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400",
-      quote: "Working together felt like having a dedicated senior team in-house. Their transparent communication and agile delivery pipelines made our entire launch effortless.",
+      quote: "Get in touch to discuss vehicle viewings, trade-in valuations and the next steps in finding a car that works for you.",
       rating: 5
     },
     {
       id: 4,
-      name: "Zahid",
-      role: "WEB developer  ",
+      name: "Finance guidance",
+      role: "TAILORED TO YOUR NEEDS",
       avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400",
-      quote: "Working together felt like having a dedicated senior team in-house. Their transparent communication and agile delivery pipelines made our entire launch effortless.",
+      quote: "Ask the Galvia Motors team about finance options and get information to help you make an informed decision about your next car.",
       rating: 5
     }
   ];
@@ -79,7 +79,7 @@ export default function TestimonialsSection() {
       {/* Section Header */}
       <div className="text-start container mx-auto mb-5 space-y-4 px-6 sm:px-0">
         <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight mb-8">
-          What they're talking <span className="text-red-600">about us</span>
+          The Galvia Motors <span className="text-maroon">experience</span>
         </h2>
         {/* <p className="text-base text-slate-600 leading-relaxed">
           Explore real-world technical systems designed to maximize user conversion and clear Core Web Vitals targets.
@@ -184,14 +184,14 @@ export default function TestimonialsSection() {
               >
                 {/* Quote Text */}
                 <p className="text-xs sm:text-lg text-slate-600 font-medium leading-relaxed mb-8">
-                  "{activeTestimonial.quote}"
+                  &quot;{activeTestimonial.quote}&quot;
                 </p>
 
                 {/* Card Footer: Metadata & Quote Icon */}
                 <div className="flex items-end justify-between">
                   <div>
                     <h3 className="text-lg font-bold text-slate-900">{activeTestimonial.name}</h3>
-                    <p className="text-sm font-black tracking-wider text-rose-500 uppercase mt-0.5">
+                    <p className="text-sm font-black tracking-wider text-maroon uppercase mt-0.5">
                       {activeTestimonial.role}
                     </p>
                   </div>
@@ -203,7 +203,7 @@ export default function TestimonialsSection() {
                 </div>
 
                 {/* Rating Badge (Matching Crimson Red Box from Screenshot) */}
-                <div className="absolute -bottom-3 right-6 bg-rose-500 text-white text-xl px-4 py-1.5 rounded-lg shadow-md flex items-center gap-1">
+                <div className="absolute -bottom-3 right-6 bg-maroon text-white text-xl px-4 py-1.5 rounded-lg shadow-md flex items-center gap-1">
                   {"★".repeat(activeTestimonial.rating)}
                 </div>
               </motion.div>
@@ -217,7 +217,7 @@ export default function TestimonialsSection() {
                   onClick={() => setCurrentIndex(idx)}
                   className={`h-2.5 rounded-full transition-all duration-300 ${
                     currentIndex === idx 
-                      ? 'w-7 bg-rose-500' 
+                      ? 'w-7 bg-maroon' 
                       : 'w-2.5 bg-slate-300 hover:bg-slate-400'
                   }`}
                   aria-label={`Go to slide ${idx + 1}`}

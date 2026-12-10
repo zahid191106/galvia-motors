@@ -38,12 +38,12 @@ export default function BlogSection() {
         {/* Header Row */}
         <div className="flex items-center justify-between mb-8">
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
-            Latest from <span className="text-red-600">Our Blog</span> 
+            Latest from <span className="text-maroon">Our Blog</span> 
           </h2>
 
           <Link
             href="/blogs"
-            className="group flex items-center space-x-1.5 text-base font-semibold text-red-600 hover:text-red-700 transition-colors"
+            className="group flex items-center space-x-1.5 text-base font-semibold text-maroon hover:text-maroon transition-colors"
           >
             <span>View all posts</span>
             <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
@@ -64,7 +64,6 @@ export default function BlogSection() {
                 href={`/blogs/${post.slug}`}
                 className="group bg-white rounded-2xl border border-slate-100/90 shadow-sm hover:shadow-md hover:border-red-200/80 transition-all duration-300 transform hover:-translate-y-1 flex items-stretch overflow-hidden h-full min-h-35"
               >
-                {/* Left Side: Square / Fixed Aspect Image */}
                 <div className="relative w-36 sm:w-40 shrink-0 bg-slate-100 overflow-hidden">
                   <Image
                     src={post.image}
@@ -79,12 +78,12 @@ export default function BlogSection() {
                 <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-white">
                   <div>
                     {/* Teal Category Pill */}
-                    <span className="inline-block px-2.5 pt-0.5 rounded-full text-sm font-semibold text-red-600 bg-red-100 border border-red-100/80 mb-2">
+                    <span className="inline-block px-2.5 pt-0.5 rounded-full text-sm font-semibold text-maroon bg-red-100 border border-red-100/80 mb-2">
                       {post.category}
                     </span>
 
                     {/* Blog Title */}
-                    <h3 className="text-sm sm:text-lg font-bold text-[#0F172A] leading-snug group-hover:text-red-600 transition-colors line-clamp-2">
+                    <h3 className="text-sm sm:text-lg font-bold text-[#0F172A] leading-snug group-hover:text-maroon transition-colors line-clamp-2">
                       {post.title}
                     </h3>
 
@@ -99,7 +98,7 @@ export default function BlogSection() {
                       {post.date} <span className="mx-1">•</span> {post.readTime}
                     </p>
 
-                    <div className="text-red-600 group-hover:translate-x-1 transition-transform">
+                    <div className="text-maroon group-hover:translate-x-1 transition-transform">
                       <ArrowRight className="w-4 h-4" />
                     </div>
                   </div>
